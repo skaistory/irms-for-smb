@@ -1,0 +1,54 @@
+{
+  "realm": "irms",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "irms-frontend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://localhost/*",
+        "http://localhost:5173/*",
+        "http://localhost:85/*"
+      ],
+      "webOrigins": [
+        "http://localhost",
+        "http://localhost:5173",
+        "http://localhost:85"
+      ]
+    },
+    {
+      "clientId": "irms-backend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "change-me-in-production",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false
+    }
+  ],
+  "groups": [
+    { "name": "admins" },
+    { "name": "users" }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@irms.local",
+      "firstName": "Admin",
+      "lastName": "User",
+      "enabled": true,
+      "groups": ["admins"],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

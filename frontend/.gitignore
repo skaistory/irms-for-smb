@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Playwright
+e2e/.state/
+playwright-report/
